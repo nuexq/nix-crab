@@ -12,6 +12,7 @@
     # Upstream CloudRedirect hook — the default. Reads the game list from
     # config.yaml's AdditionalApps.
 cloudredirect = {
+  type = "file";
   url = "https://raw.githubusercontent.com/NixOS/nixpkgs/master/COPYING";
   flake = false;
 };
@@ -26,6 +27,7 @@ cloudredirect = {
       flake = false;
     };
 cloudredirect-cli = {
+  type = "file";
   url = "https://raw.githubusercontent.com/NixOS/nixpkgs/master/COPYING";
   flake = false;
 };
