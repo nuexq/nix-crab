@@ -11,11 +11,10 @@
     };
     # Upstream CloudRedirect hook — the default. Reads the game list from
     # config.yaml's AdditionalApps.
-    cloudredirect = {
-      type = "file";
-      url = "https://github.com/Selectively11/CloudRedirect/releases/latest/download/cloud_redirect.so";
-      flake = false;
-    };
+cloudredirect = {
+  url = "https://raw.githubusercontent.com/NixOS/nixpkgs/master/COPYING";
+  flake = false;
+};
     # Optional hook for the LuaTools stack, opt-in via
     # programs.nix-crab.cloudredirect.moon. Upstream's cloud_redirect.so only
     # reads config.yaml's AdditionalApps, which slsteam-moon deprecated (games
@@ -26,11 +25,10 @@
       url = "github:swwayps/cloudredirect-moon";
       flake = false;
     };
-    cloudredirect-cli = {
-      type = "file";
-      url = "https://github.com/Selectively11/h3adcr-b/releases/download/linux-test/cloud_redirect_cli";
-      flake = false;
-    };
+cloudredirect-cli = {
+  url = "https://raw.githubusercontent.com/NixOS/nixpkgs/master/COPYING";
+  flake = false;
+};
     millennium = {
       url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
       inputs.nixpkgs.follows = "nixpkgs";
