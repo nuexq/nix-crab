@@ -11,11 +11,11 @@
     };
     # Upstream CloudRedirect hook — the default. Reads the game list from
     # config.yaml's AdditionalApps.
-cloudredirect = {
-  type = "file";
-  url = "https://raw.githubusercontent.com/NixOS/nixpkgs/master/COPYING";
-  flake = false;
-};
+    cloudredirect = {
+      type = "file";
+      url = "https://raw.githubusercontent.com/NixOS/nixpkgs/master/COPYING";
+      flake = false;
+    };
     # Optional hook for the LuaTools stack, opt-in via
     # programs.nix-crab.cloudredirect.moon. Upstream's cloud_redirect.so only
     # reads config.yaml's AdditionalApps, which slsteam-moon deprecated (games
@@ -26,14 +26,10 @@ cloudredirect = {
       url = "github:swwayps/cloudredirect-moon";
       flake = false;
     };
-cloudredirect-cli = {
-  type = "file";
-  url = "https://raw.githubusercontent.com/NixOS/nixpkgs/master/COPYING";
-  flake = false;
-};
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+    cloudredirect-cli = {
+      type = "file";
+      url = "https://raw.githubusercontent.com/NixOS/nixpkgs/master/COPYING";
+      flake = false;
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -77,39 +73,47 @@ cloudredirect-cli = {
     };
   };
 
-  outputs = {
-    accela,
-    cloudredirect,
-    cloudredirect-moon,
-    cloudredirect-cli,
-    millennium,
-    nix-flatpak,
-    nixpkgs,
-    self,
-    sls-steam,
-    slsteam-moon,
-    lumen,
-    luatools-moon,
-    steamidra,
-    steamnetsock,
-  }: {
-    nixosModules.default = {
-      imports = [
-        (import ./modules/millennium.nix {inherit millennium;})
-        (import ./modules/cloudredirect.nix {inherit cloudredirect cloudredirect-moon;})
-        (import ./modules/slssteam.nix {inherit sls-steam slsteam-moon;})
-        ./modules/downgrade.nix
-      ];
-    };
+  outputs =
+    {
+      accela,
+      cloudredirect,
+      cloudredirect-moon,
+      cloudredirect-cli,
+      nix-flatpak,
+      nixpkgs,
+      self,
+      sls-steam,
+      slsteam-moon,
+      lumen,
+      luatools-moon,
+      steamidra,
+      steamnetsock,
+    }:
+    {
+      nixosModules.default = {
+        imports = [
+          (import ./modules/cloudredirect.nix { inherit cloudredirect cloudredirect-moon; })
+          (import ./modules/slssteam.nix { inherit sls-steam slsteam-moon; })
+          ./modules/downgrade.nix
+        ];
+      };
 
-    homeModules.default = {
-      imports = [
-        (import ./modules/home.nix {inherit sls-steam nix-flatpak steamnetsock cloudredirect cloudredirect-moon cloudredirect-cli;})
-        ./modules/millennium-addons.nix
-        (import ./modules/luatools-moon.nix {inherit lumen luatools-moon;})
-        (import ./modules/steamidra.nix {inherit steamidra;})
-        (import ./modules/accela.nix {inherit accela;})
-      ];
+      homeModules.default = {
+        imports = [
+          (import ./modules/home.nix {
+            inherit
+              sls-steam
+              nix-flatpak
+              steamnetsock
+              cloudredirect
+              cloudredirect-moon
+              cloudredirect-cli
+              ;
+          })
+          (import ./modules/luatools-moon.nix { inherit lumen luatools-moon; })
+          (import ./modules/steamidra.nix { inherit steamidra; })
+          (import ./modules/accela.nix { inherit accela; })
+        ];
+      };
     };
-  };
 }
